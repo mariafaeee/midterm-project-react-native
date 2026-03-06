@@ -40,6 +40,7 @@ export default function SavedJobsScreen({ navigation }: any) {
                 })
               }
               isSaved
+              saveLabel="Remove Job"
             />
           </View>
         )}

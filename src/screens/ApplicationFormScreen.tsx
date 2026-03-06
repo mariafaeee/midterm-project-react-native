@@ -20,7 +20,7 @@ import styles from "../styles/applicationFormStyles";
 export default function ApplicationFormScreen({ route, navigation }: any) {
   const { theme } = useContext(ThemeContext);
   const { addAppliedJob } = useContext(JobContext);
-  const { job } = route.params || {};
+  const { job, fromSaved } = route.params || {};
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -145,6 +145,10 @@ export default function ApplicationFormScreen({ route, navigation }: any) {
         animationType="fade"
         onRequestClose={() => {
           setShowSuccessModal(false);
+          if (fromSaved) {
+            navigation.navigate("JobFinder");
+            return;
+          }
           if (navigation.canGoBack()) {
             navigation.goBack();
           }
@@ -162,6 +166,10 @@ export default function ApplicationFormScreen({ route, navigation }: any) {
               style={[styles.modalButton, { borderTopColor: theme.border }]}
               onPress={() => {
                 setShowSuccessModal(false);
+                if (fromSaved) {
+                  navigation.navigate("JobFinder");
+                  return;
+                }
                 if (navigation.canGoBack()) {
                   navigation.goBack();
                 }

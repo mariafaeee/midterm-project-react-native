@@ -9,10 +9,13 @@ interface Props {
   onSave: () => void;
   onApply: () => void;
   isSaved?: boolean;
+  saveLabel?: string;
 }
 
-export default function JobCard({ job, onSave, onApply, isSaved }: Props) {
+export default function JobCard({ job, onSave, onApply, isSaved, saveLabel }: Props) {
   const { theme } = useContext(ThemeContext);
+  const label = saveLabel || (isSaved ? "Saved" : "Save Job");
+  const useSavedStyle = isSaved && !saveLabel;
 
   return (
     <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
@@ -20,13 +23,11 @@ export default function JobCard({ job, onSave, onApply, isSaved }: Props) {
         <Text style={[styles.company, { color: theme.mutedText }]} numberOfLines={1}>
           {job.company}
         </Text>
-        <Pressable style={styles.saveIconButton} onPress={onSave}>
-          <Ionicons
-            name={isSaved ? "bookmark" : "bookmark-outline"}
-            size={20}
-            color={isSaved ? theme.primary : theme.mutedText}
-          />
-        </Pressable>
+        <Ionicons
+          name={isSaved ? "bookmark" : "bookmark-outline"}
+          size={20}
+          color={isSaved ? theme.primary : theme.mutedText}
+        />
       </View>
       <Text style={[styles.title, { color: theme.text }]} numberOfLines={2}>
         {job.title}
@@ -42,6 +43,18 @@ export default function JobCard({ job, onSave, onApply, isSaved }: Props) {
       </View>
 
       <View style={styles.row}>
+        <Pressable
+          style={[
+            styles.button,
+            styles.saveButton,
+            { backgroundColor: theme.surface, borderColor: useSavedStyle ? theme.primary : theme.border }
+          ]}
+          onPress={onSave}
+        >
+          <Text style={{ color: useSavedStyle ? theme.primary : theme.text, fontWeight: "700" }}>
+            {label}
+          </Text>
+        </Pressable>
         <Pressable style={[styles.button, { backgroundColor: theme.primary }]} onPress={onApply}>
           <Text style={{ color: theme.primaryText, fontWeight: "700" }}>Apply</Text>
         </Pressable>
@@ -69,10 +82,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 0.4
-  },
-  saveIconButton: {
-    marginLeft: 8,
-    padding: 2
   },
   title: {
     fontSize: 21,
@@ -105,5 +114,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     alignItems: "center"
+  },
+  saveButton: {
+    backgroundColor: "transparent"
   }
 });

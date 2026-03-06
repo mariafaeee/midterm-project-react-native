@@ -1,7 +1,5 @@
-import { v5 as uuidv5 } from "uuid";
+import uuid from "react-native-uuid";
 import { Job } from "../types/job";
-
-const JOB_NAMESPACE = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
 
 interface EmplloJob {
   guid?: string;
@@ -52,11 +50,9 @@ export const fetchJobs = async (): Promise<Job[]> => {
   const data: EmplloResponse = await response.json();
   const jobs = data.jobs || [];
 
-  return jobs.map((job, index) => {
-    const sourceKey = job.guid || `${job.title || "job"}-${job.companyName || "company"}-${index}`;
-
+  return jobs.map(job => {
     return {
-      id: uuidv5(sourceKey, JOB_NAMESPACE),
+      id: uuid.v4().toString(),
       title: job.title || "Untitled Role",
       company: job.companyName || "Unknown Company",
       salary: formatSalary(job.minSalary, job.maxSalary, job.currency),

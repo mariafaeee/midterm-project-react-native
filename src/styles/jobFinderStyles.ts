@@ -96,7 +96,7 @@ export default StyleSheet.create({
     overflow: "visible"
   },
   filterChip: {
-    minWidth: 106,
+    width: 112,
     height: 42,
     paddingHorizontal: 16,
     borderRadius: 999,

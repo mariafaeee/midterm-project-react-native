@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext, useMemo } from "react";
-import { SafeAreaView, View, FlatList, Pressable, Text, ScrollView, useWindowDimensions } from "react-native";
+import { SafeAreaView, View, FlatList, Pressable, Text, ScrollView } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { fetchJobs } from "../api/jobsApi";
 import { Job } from "../types/job";
@@ -11,7 +11,6 @@ import { ThemeContext } from "../context/ThemeContext";
 import styles from "../styles/jobFinderStyles";
 
 export default function JobFinderScreen({ navigation }: any) {
-  const { width: screenWidth } = useWindowDimensions();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [search, setSearch] = useState("");
   const [selectedRole, setSelectedRole] = useState("All");
@@ -98,8 +97,6 @@ export default function JobFinderScreen({ navigation }: any) {
     saveJob(job);
   };
 
-  const chipWidth = Math.floor((screenWidth - 36 - 20) / 3);
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
       <View style={[styles.container, { backgroundColor: theme.background }]}>
@@ -184,7 +181,6 @@ export default function JobFinderScreen({ navigation }: any) {
                 onPress={() => setSelectedRole(filter)}
                 style={[
                   styles.filterChip,
-                  { width: chipWidth },
                   {
                     borderColor: theme.border,
                     backgroundColor: isActive ? activeBg : inactiveBg
